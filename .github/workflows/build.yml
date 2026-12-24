@@ -1,5 +1,5 @@
 
-name: Build Engineer MORSY Textile Design Studio 1.8.4
+name: Build Engineer MORSY Textile Design Studio 1.9.0
 
 on:
   workflow_dispatch:
@@ -10,7 +10,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -18,13 +17,13 @@ jobs:
       - name: Extract source ZIP
         run: |
           mkdir -p source
-          ZIP=$(find . -maxdepth 1 -name 'EngineerMorsy_TextileDesignStudio_Android_v1.8.4.zip' | head -n 1)
+          ZIP=$(find . -maxdepth 1 -name 'EngineerMorsy_TextileDesignStudio_Android_v1.9.0.zip' | head -n 1)
           test -n "$ZIP"
           unzip -q "$ZIP" -d source
 
       - name: Locate Android project
         run: |
-          PROJECT=$(find source -name settings.gradle -o -name settings.gradle.kts | head -n 1)
+          PROJECT=$(find source \( -name settings.gradle -o -name settings.gradle.kts \) -type f | head -n 1)
           test -n "$PROJECT"
           echo "PROJECT_DIR=$(dirname "$PROJECT")" >> "$GITHUB_ENV"
 
@@ -52,5 +51,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Engineer-MORSY-Textile-Design-Studio-1.8.4
+          name: Engineer-MORSY-Textile-Design-Studio-1.9.0
           path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
